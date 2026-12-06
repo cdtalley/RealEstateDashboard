@@ -34,3 +34,13 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+
+# Secrets and local env
+.env
+.env.*
+*.key
+# Local data dumps
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
