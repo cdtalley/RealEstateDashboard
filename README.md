@@ -1,20 +1,20 @@
 # Real Estate Portfolio Dashboard
 
-An advanced, production-ready real estate analytics dashboard built with Next.js, TypeScript, and modern data visualization libraries. This dashboard provides comprehensive insights for association admins and portfolio managers.
+Real estate portfolio analytics dashboard (Next.js, TypeScript, Recharts) for association admins and portfolio managers: portfolio value, revenue, occupancy, ROI, cap rate and market trends across a synthetic 150-property portfolio.
 
 ## Features
 
-- **Comprehensive Metrics**: Portfolio value, revenue, occupancy rates, and ROI tracking
-- **Advanced Visualizations**: 
+- **Portfolio metrics**: Portfolio value, revenue, occupancy rates, and ROI tracking
+- **Visualizations**: 
   - Revenue & expenses time series analysis
   - Occupancy rate trends
   - Market trends and price analysis
   - Top performing properties
   - Geographic distribution
 - **Interactive Property Table**: Sortable, filterable property portfolio with search functionality
-- **Real-time Data**: Realistic dummy data generation with 150+ properties
-- **Modern UI**: Beautiful, responsive design with dark theme and smooth animations
-- **Production Ready**: TypeScript, optimized performance, scalable architecture
+- **Synthetic data**: generated server-side, 150+ properties across 8 US cities; no real property data
+- **UI**: responsive dark theme with Framer Motion transitions
+- **Typed end to end**: TypeScript throughout, memoized chart computations
 
 ## Tech Stack
 
@@ -99,7 +99,7 @@ All data is generated server-side via API routes for optimal performance.
 
 ## Customization
 
-The dashboard is highly customizable:
+Extension points:
 - Modify data generation in `lib/data-generator.ts`
 - Adjust visualizations in component files
 - Update styling via Tailwind classes
