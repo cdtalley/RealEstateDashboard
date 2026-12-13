@@ -1,5 +1,28 @@
 # Real Estate Portfolio Dashboard
 
+## In plain language
+
+This is a portfolio dashboard for association admins. Every property, rent, and chart series is synthetic data from `lib/data-generator.ts`. Nothing here is a real listing or a client portfolio.
+
+Who it is for: reviewers of Drake Talley's Next.js dashboard work.
+
+How it works:
+
+1. A seeded-looking generator builds fictional properties. The generator is random, not a market feed.
+2. API routes return those rows.
+3. Recharts draws occupancy, cash flow, and a map.
+
+Quickstart:
+
+```bash
+npm ci
+npm test
+npm run dev
+```
+
+Open `http://localhost:3000`. Limits: synthetic data only. Do not read the charts as market results.
+
+
 Real estate portfolio analytics dashboard (Next.js, TypeScript, Recharts) for association admins and portfolio managers: portfolio value, revenue, occupancy, ROI, cap rate and market trends across a synthetic 150-property portfolio.
 
 ## Features
