@@ -15,10 +15,10 @@ import ForecastChart from './ForecastChart';
 import CashFlowChart from './CashFlowChart';
 import PortfolioInsights from './PortfolioInsights';
 import PropertyDetailModal from './PropertyDetailModal';
-import DateRangeSelector from './DateRangeSelector';
 import PriceSegmentAnalysis from './PriceSegmentAnalysis';
 import AccessRateHeatmap from './AccessRateHeatmap';
-import { TrendingUp, Home, DollarSign, Users, MapPin, BarChart3 } from 'lucide-react';
+import { TrendingUp, DollarSign, Users, BarChart3 } from 'lucide-react';
+import { apiPath } from '@/lib/paths';
 
 // Dynamic import for map component to avoid SSR issues
 const GeoSpatialMap = dynamic(() => import('./GeoSpatialMap'), {
@@ -46,11 +46,11 @@ export default function Dashboard() {
     async function fetchData() {
       try {
         const [portfolioRes, propertiesRes, metricsRes, trendsRes, performanceRes] = await Promise.all([
-          fetch('/api/portfolio'),
-          fetch('/api/properties'),
-          fetch('/api/metrics'),
-          fetch('/api/market-trends'),
-          fetch('/api/performance'),
+          fetch(apiPath('/api/portfolio')),
+          fetch(apiPath('/api/properties')),
+          fetch(apiPath('/api/metrics')),
+          fetch(apiPath('/api/market-trends')),
+          fetch(apiPath('/api/performance')),
         ]);
 
         const [portfolio, props, metrics, trends, perf] = await Promise.all([
@@ -98,10 +98,9 @@ export default function Dashboard() {
               >
                 Real Estate Portfolio Dashboard
               </motion.h1>
-              <p className="text-slate-400 mt-1">AI-Powered Analytics & Predictive Insights</p>
+              <p className="text-slate-400 mt-1">Synthetic portfolio analytics demo</p>
             </div>
             <div className="flex items-center gap-4">
-              <DateRangeSelector />
               <div className="text-right">
                 <p className="text-sm text-slate-400">Last Updated</p>
                 <p className="text-white font-medium">{new Date().toLocaleDateString()}</p>
@@ -118,8 +117,6 @@ export default function Dashboard() {
           <MetricCard
             title="Total Portfolio Value"
             value={portfolioMetrics.totalValue / 1000000}
-            change="+12.5%"
-            trend="up"
             icon={<DollarSign className="w-6 h-6" />}
             subtitle={`${portfolioMetrics.totalProperties} properties`}
             animated={true}
@@ -130,8 +127,6 @@ export default function Dashboard() {
           <MetricCard
             title="Annual Revenue"
             value={portfolioMetrics.totalRevenue / 1000000}
-            change="+8.3%"
-            trend="up"
             icon={<TrendingUp className="w-6 h-6" />}
             subtitle={`$${(portfolioMetrics.totalRevenue / portfolioMetrics.totalProperties / 12).toFixed(0)}/property/month`}
             animated={true}
@@ -142,8 +137,6 @@ export default function Dashboard() {
           <MetricCard
             title="Occupancy Rate"
             value={portfolioMetrics.averageOccupancyRate * 100}
-            change="+2.1%"
-            trend="up"
             icon={<Users className="w-6 h-6" />}
             subtitle={`${Math.round(portfolioMetrics.totalProperties * portfolioMetrics.averageOccupancyRate)} occupied`}
             animated={true}
@@ -153,8 +146,6 @@ export default function Dashboard() {
           <MetricCard
             title="Average ROI"
             value={portfolioMetrics.averageROI}
-            change="+0.8%"
-            trend="up"
             icon={<BarChart3 className="w-6 h-6" />}
             subtitle={`${portfolioMetrics.averageCapRate.toFixed(2)}% cap rate`}
             animated={true}
@@ -229,7 +220,7 @@ export default function Dashboard() {
       <footer className="bg-slate-800/50 backdrop-blur-sm border-t border-slate-700 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <p className="text-center text-slate-400 text-sm">
-            Real Estate Portfolio Dashboard • Advanced Analytics Platform
+            Real Estate Portfolio Dashboard • Synthetic demo data
           </p>
         </div>
       </footer>

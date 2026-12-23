@@ -1,29 +1,8 @@
 # Real Estate Portfolio Dashboard
 
-## In plain language
+A Next.js and TypeScript analytics dashboard that shows portfolio value, revenue, occupancy, ROI, cap rate, and market trends for association admins and portfolio managers. It solves the need for a clear, interactive view of portfolio health by generating a synthetic 150-property dataset in `lib/data-generator.ts`, serving those rows from App Router API routes, and rendering them with Recharts charts and a Leaflet map. Every property, rent figure, and chart series is synthetic demo data—not live listings or market results.
 
-This is a portfolio dashboard for association admins. Every property, rent, and chart series is synthetic data from `lib/data-generator.ts`. Nothing here is a real listing or a client portfolio.
-
-Who it is for: reviewers of Drake Talley's Next.js dashboard work.
-
-How it works:
-
-1. A seeded-looking generator builds fictional properties. The generator is random, not a market feed.
-2. API routes return those rows.
-3. Recharts draws occupancy, cash flow, and a map.
-
-Quickstart:
-
-```bash
-npm ci
-npm test
-npm run dev
-```
-
-Open `http://localhost:3000`. Limits: synthetic data only. Do not read the charts as market results.
-
-
-Real estate portfolio analytics dashboard (Next.js, TypeScript, Recharts) for association admins and portfolio managers: portfolio value, revenue, occupancy, ROI, cap rate and market trends across a synthetic 150-property portfolio.
+**Live demo:** [cdtalley.github.io/RealEstateDashboard](https://cdtalley.github.io/RealEstateDashboard/)
 
 ## Features
 
@@ -31,11 +10,14 @@ Real estate portfolio analytics dashboard (Next.js, TypeScript, Recharts) for as
 - **Visualizations**: 
   - Revenue & expenses time series analysis
   - Occupancy rate trends
+  - Linear trend revenue forecast (6-month extrapolation)
+  - Cash flow analysis
   - Market trends and price analysis
   - Top performing properties
-  - Geographic distribution
+  - Price segment analysis and occupancy/ROI heatmap
+  - Interactive Leaflet map and geographic distribution
 - **Interactive Property Table**: Sortable, filterable property portfolio with search functionality
-- **Synthetic data**: generated server-side, 150+ properties across 8 US cities; no real property data
+- **Synthetic data**: generated server-side, 150 properties across 8 US cities; no real property data
 - **UI**: responsive dark theme with Framer Motion transitions
 - **Typed end to end**: TypeScript throughout, memoized chart computations
 
@@ -45,6 +27,7 @@ Real estate portfolio analytics dashboard (Next.js, TypeScript, Recharts) for as
 - **TypeScript** - Type-safe development
 - **Tailwind CSS** - Utility-first styling
 - **Recharts** - Advanced charting library
+- **Leaflet / react-leaflet** - Interactive geospatial map
 - **Framer Motion** - Smooth animations
 - **Lucide React** - Modern icon library
 - **date-fns** - Date manipulation
@@ -60,15 +43,20 @@ Real estate portfolio analytics dashboard (Next.js, TypeScript, Recharts) for as
 
 1. Install dependencies:
 ```bash
-npm install
+npm ci
 ```
 
-2. Run the development server:
+2. Run tests:
+```bash
+npm test
+```
+
+3. Run the development server:
 ```bash
 npm run dev
 ```
 
-3. Open [http://localhost:3000](http://localhost:3000) in your browser
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
 ### Build for Production
 
@@ -87,28 +75,39 @@ npm start
 │   └── page.tsx          # Main dashboard page
 ├── components/           # React components
 │   ├── Dashboard.tsx     # Main dashboard container
-│   ├── MetricCard.tsx   # Key metrics display
-│   ├── RevenueChart.tsx # Revenue visualization
+│   ├── MetricCard.tsx    # Key metrics display
+│   ├── RevenueChart.tsx  # Revenue visualization
 │   ├── OccupancyChart.tsx
+│   ├── CashFlowChart.tsx
+│   ├── ForecastChart.tsx
 │   ├── MarketTrendsChart.tsx
 │   ├── PropertyPerformanceChart.tsx
 │   ├── GeographicDistribution.tsx
-│   └── PropertyTable.tsx
-└── lib/
-    ├── types.ts          # TypeScript interfaces
-    └── data-generator.ts # Realistic data generation
+│   ├── GeoSpatialMap.tsx
+│   ├── PriceSegmentAnalysis.tsx
+│   ├── AccessRateHeatmap.tsx
+│   ├── PortfolioInsights.tsx
+│   ├── PropertyTable.tsx
+│   └── PropertyDetailModal.tsx
+├── lib/
+│   ├── types.ts          # TypeScript interfaces
+│   ├── data-generator.ts # Synthetic data generation
+│   ├── paths.ts          # basePath-aware API URLs
+│   └── utils.ts          # Formatting helpers
+└── tests/
+    └── synthetic-data.test.mts
 ```
 
 ## Data Generation
 
 The dashboard uses programmatically generated realistic data including:
-- 150+ properties across 8 major US cities
+- 150 properties across 8 major US cities
 - 24 months of financial metrics
 - 36 months of market trends
 - Property performance metrics
 - Geographic distribution data
 
-All data is generated server-side via API routes for optimal performance.
+All data is generated server-side via API routes for optimal performance. On the GitHub Pages static export, those routes are prerendered at build time.
 
 ## Key Metrics Tracked
 
@@ -132,11 +131,9 @@ Extension points:
 
 - Server-side data generation
 - Client-side memoization for expensive computations
-- Responsive image loading
 - Optimized re-renders with React hooks
 - Efficient chart rendering with Recharts
 
 ## License
 
 MIT
-

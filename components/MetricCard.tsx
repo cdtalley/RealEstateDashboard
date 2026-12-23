@@ -8,8 +8,8 @@ import AnimatedCounter from './AnimatedCounter';
 interface MetricCardProps {
   title: string;
   value: string | number;
-  change: string;
-  trend: 'up' | 'down';
+  change?: string;
+  trend?: 'up' | 'down';
   icon: ReactNode;
   subtitle?: string;
   animated?: boolean;
@@ -37,7 +37,7 @@ export default function MetricCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4, scale: 1.02 }}
-      className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-primary-500/50 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-primary-500/10"
+      className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-sm rounded-xl p-6 border border-slate-700 hover:border-primary-500/50 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-primary-500/10 relative"
     >
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
@@ -68,20 +68,22 @@ export default function MetricCard({
         ) : (
           <p className="text-3xl font-bold text-white">{value}</p>
         )}
-        <motion.div
-          initial={{ opacity: 0, x: -10 }}
-          animate={{ opacity: 1, x: 0 }}
-          className={`flex items-center gap-1 text-sm font-semibold ${
-            trend === 'up' ? 'text-green-400' : 'text-red-400'
-          }`}
-        >
-          {trend === 'up' ? (
-            <TrendingUp className="w-4 h-4" />
-          ) : (
-            <TrendingDown className="w-4 h-4" />
-          )}
-          <span>{change}</span>
-        </motion.div>
+        {change && trend && (
+          <motion.div
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            className={`flex items-center gap-1 text-sm font-semibold ${
+              trend === 'up' ? 'text-green-400' : 'text-red-400'
+            }`}
+          >
+            {trend === 'up' ? (
+              <TrendingUp className="w-4 h-4" />
+            ) : (
+              <TrendingDown className="w-4 h-4" />
+            )}
+            <span>{change}</span>
+          </motion.div>
+        )}
       </div>
       {trend === 'up' && (
         <motion.div
@@ -93,4 +95,3 @@ export default function MetricCard({
     </motion.div>
   );
 }
-

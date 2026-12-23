@@ -3,7 +3,7 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart, ReferenceLine } from 'recharts';
 import { FinancialMetric } from '@/lib/types';
 import { motion } from 'framer-motion';
-import { TrendingUp, Brain } from 'lucide-react';
+import { TrendingUp } from 'lucide-react';
 import { format, parseISO, addMonths } from 'date-fns';
 
 interface ForecastChartProps {
@@ -56,16 +56,16 @@ export default function ForecastChart({ data }: ForecastChartProps) {
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-3">
           <div className="p-2 bg-purple-500/10 rounded-lg text-purple-400">
-            <Brain className="w-5 h-5" />
+            <TrendingUp className="w-5 h-5" />
           </div>
           <div>
             <h3 className="text-white font-semibold text-lg">Revenue Forecast</h3>
-            <p className="text-slate-400 text-sm">AI-Powered 6-Month Prediction</p>
+            <p className="text-slate-400 text-sm">6-month linear trend extrapolation</p>
           </div>
         </div>
         <div className="flex items-center gap-2 px-3 py-1 bg-purple-500/10 rounded-lg border border-purple-500/20">
           <TrendingUp className="w-4 h-4 text-purple-400" />
-          <span className="text-purple-400 text-sm font-medium">ML Model</span>
+          <span className="text-purple-400 text-sm font-medium">Linear trend</span>
         </div>
       </div>
       <ResponsiveContainer width="100%" height={300}>
@@ -127,9 +127,6 @@ export default function ForecastChart({ data }: ForecastChartProps) {
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 rounded-full bg-green-500 border-2 border-green-500 border-dashed"></div>
           <span className="text-slate-400 text-sm">Forecast</span>
-        </div>
-        <div className="ml-auto text-xs text-slate-500">
-          Confidence: 87%
         </div>
       </div>
     </motion.div>

@@ -6,7 +6,8 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'Real Estate Portfolio Dashboard',
-  description: 'Advanced analytics dashboard for real estate portfolio management',
+  description:
+    'Next.js analytics dashboard for a synthetic 150-property portfolio: value, revenue, occupancy, ROI, and market trends.',
 }
 
 export default function RootLayout({

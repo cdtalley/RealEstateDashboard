@@ -22,7 +22,7 @@ export default function PortfolioInsights({ metrics, properties }: PortfolioInsi
       type: 'success',
       icon: <TrendingUp className="w-5 h-5" />,
       title: 'Strong Performance',
-      message: `Portfolio ROI of ${metrics.averageROI.toFixed(1)}% exceeds market average of 6.5%. Excellent positioning.`,
+      message: `Portfolio average ROI is ${metrics.averageROI.toFixed(1)}% with an average cap rate of ${metrics.averageCapRate.toFixed(1)}%.`,
       color: 'green',
     },
     {
@@ -57,8 +57,8 @@ export default function PortfolioInsights({ metrics, properties }: PortfolioInsi
           <Zap className="w-5 h-5" />
         </div>
         <div>
-          <h3 className="text-white font-semibold text-lg">AI Portfolio Insights</h3>
-          <p className="text-slate-400 text-sm">Actionable recommendations & alerts</p>
+          <h3 className="text-white font-semibold text-lg">Portfolio Insights</h3>
+          <p className="text-slate-400 text-sm">Rule-based highlights from the synthetic portfolio</p>
         </div>
       </div>
 
