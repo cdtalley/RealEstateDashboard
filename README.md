@@ -1,6 +1,6 @@
 # Real Estate Portfolio Dashboard
 
-A Next.js and TypeScript analytics dashboard that shows portfolio value, revenue, occupancy, ROI, cap rate, and market trends for association admins and portfolio managers. It solves the need for a clear, interactive view of portfolio health by generating a synthetic 150-property dataset in `lib/data-generator.ts`, serving those rows from App Router API routes, and rendering them with Recharts charts and a Leaflet map. Every property, rent figure, and chart series is synthetic demo data—not live listings or market results.
+A Next.js and TypeScript analytics dashboard that shows portfolio value, revenue, occupancy, ROI, cap rate, and market trends for association admins and portfolio managers. It solves the need for a clear, interactive view of portfolio health by generating a synthetic 150-property dataset in `lib/data-generator.ts`, serving those rows from App Router API routes, and rendering them with Recharts charts and a Leaflet map. Every property, rent figure, and chart series is synthetic demo data: not live listings or market results.
 
 **Live demo:** [cdtalley.github.io/RealEstateDashboard](https://cdtalley.github.io/RealEstateDashboard/)
 
